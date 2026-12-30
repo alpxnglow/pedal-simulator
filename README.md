@@ -2,11 +2,13 @@
 
 Draw a guitar pedal circuit in the browser and hear a guitar play through it as you edit.
 
+**Try it: https://alpxnglow.github.io/pedal-simulator/** (desktop Chrome or Edge, nothing to install)
+
 The circuit determines the sound. There are no built-in effects: every sample is computed from the parts, their values and how they are connected.
 
 It is plain HTML, CSS and JavaScript with no dependencies, no build step and no network requests beyond its own files.
 
-## Run it
+## Run it locally
 
 Any static file server works:
 
@@ -15,6 +17,8 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Then open http://127.0.0.1:8000/. Opening `index.html` directly from disk does not work, because browsers block modules and audio worklets there.
+
+The public site is served by GitHub Pages straight from the `main` branch, so every push to `main` updates it.
 
 Developed and tested in current desktop Chrome and Edge. Firefox and Safari have not been tested.
 
