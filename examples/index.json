@@ -1,0 +1,35 @@
+[
+  {
+    "file": "direct.json",
+    "name": "Direct connection"
+  },
+  {
+    "file": "divider.json",
+    "name": "Voltage divider"
+  },
+  {
+    "file": "lowpass.json",
+    "name": "RC low-pass filter"
+  },
+  {
+    "file": "highpass.json",
+    "name": "RC high-pass filter"
+  },
+  {
+    "file": "tone.json",
+    "name": "Guitar tone and volume"
+  },
+  {
+    "file": "clipper.json",
+    "name": "Diode clipper"
+  },
+  {
+    "file": "amplifier.json",
+    "name": "Non-inverting amplifier"
+  },
+  {
+    "file": "distortion.json",
+    "name": "Adjustable distortion",
+    "first": true
+  }
+]

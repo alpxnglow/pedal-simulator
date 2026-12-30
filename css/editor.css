@@ -1,0 +1,21 @@
+#canvas { width: 100%; height: 100%; display: block; background: var(--bg); touch-action: none; user-select: none; outline: none; }
+#canvas.pan { cursor: grabbing; } #canvas.wiring { cursor: crosshair; } #canvas.over { cursor: move; } #canvas.pin { cursor: crosshair; } #canvas.row { cursor: ns-resize; } #canvas.col { cursor: ew-resize; }
+#canvas path, #canvas line { fill: none; stroke: #cbd1d6; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#canvas .fill { fill: #cbd1d6; stroke-width: 1; } #canvas .thin { stroke-width: 1.2; }
+#canvas .grid { fill: url(#dots); }
+#canvas .wire { stroke: #87929c; stroke-width: 1.7; }
+#canvas .wire.net { stroke: #dfe5ea; stroke-width: 2.4; }
+#canvas .wire.sel { stroke: var(--accent); stroke-width: 2.6; }
+#canvas .dot { fill: #b5bec6; } #canvas .loose { fill: var(--bg); stroke: var(--warn); stroke-width: 1.4; }
+#canvas .pin { fill: var(--bg); stroke: #87929c; stroke-width: 1.2; }
+#canvas .part-IN path { stroke: var(--in); } #canvas .part-OUT path { stroke: var(--out); }
+#canvas .sel path { stroke: var(--accent); } #canvas .sel .fill { fill: var(--accent); }
+#canvas .idle { opacity: .5; } #canvas .error path { stroke: var(--bad); } #canvas .error .fill { fill: var(--bad); }
+#canvas .halo { fill: color-mix(in srgb, var(--accent) 9%, transparent); stroke: none; }
+#canvas text { font: 11px system-ui, "Segoe UI", sans-serif; fill: var(--dim); } #canvas text.ref { fill: var(--text); font-weight: 600; } #canvas .sel text { fill: var(--accent); }
+#canvas .ghost { opacity: .75; } #canvas .preview { stroke: var(--accent); stroke-dasharray: 5 4; }
+#canvas .snap { fill: none; stroke: var(--accent); stroke-width: 1.8; } #canvas .box { fill: color-mix(in srgb, var(--accent) 8%, transparent); stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.canvas-tools { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 3px; }
+.canvas-tools button { height: 25px; padding: 0 8px; } .canvas-tools .icon { width: 25px; padding: 0; } .canvas-tools .sep { width: 1px; height: 16px; background: var(--edge); margin: 0 4px; } .check { display: flex; align-items: center; gap: 5px; color: var(--dim); padding: 0 8px 0 4px; }
+.hint { position: absolute; left: 12px; bottom: 10px; color: var(--dim); pointer-events: none; }
+.banner { position: absolute; top: 10px; right: 10px; max-width: 46%; background: #33261f; border: 1px solid var(--bad); border-radius: 5px; padding: 6px 12px; }

@@ -1,0 +1,207 @@
+{
+  "format": "pedal-simulator",
+  "version": 1,
+  "name": "Diode clipper",
+  "about": "Two germanium diodes flatten the peaks near ±0.3 V. The input level is raised to 3× here, because a guitar alone barely reaches the diodes.\nSwap both for 1N4148 or LEDs: they clip later, so the sound is louder and cleaner.",
+  "components": [
+    {
+      "id": "c1",
+      "type": "IN",
+      "ref": "IN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "source": "auto",
+        "r": 6500,
+        "l": 2.5,
+        "c": 5e-10,
+        "pots": 250000
+      }
+    },
+    {
+      "id": "c2",
+      "type": "R",
+      "ref": "R1",
+      "x": 100,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "r": 2200
+      }
+    },
+    {
+      "id": "c3",
+      "type": "D",
+      "ref": "D1",
+      "x": 180,
+      "y": 60,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "model": "1N34A",
+        "is": 2e-7,
+        "n": 1.3,
+        "rs": 7
+      }
+    },
+    {
+      "id": "c4",
+      "type": "D",
+      "ref": "D2",
+      "x": 250,
+      "y": 60,
+      "rot": 3,
+      "flip": false,
+      "params": {
+        "model": "1N34A",
+        "is": 2e-7,
+        "n": 1.3,
+        "rs": 7
+      }
+    },
+    {
+      "id": "c5",
+      "type": "GND",
+      "ref": "GND",
+      "x": 180,
+      "y": 100,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c6",
+      "type": "GND",
+      "ref": "GND",
+      "x": 250,
+      "y": 100,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c7",
+      "type": "OUT",
+      "ref": "OUT",
+      "x": 340,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "load": 1000000
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "id": "j10",
+      "x": 180,
+      "y": 0
+    },
+    {
+      "id": "j14",
+      "x": 250,
+      "y": 0
+    }
+  ],
+  "wires": [
+    {
+      "id": "w8",
+      "a": {
+        "part": "c1",
+        "pin": 0
+      },
+      "b": {
+        "part": "c2",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w11",
+      "a": {
+        "part": "c2",
+        "pin": 1
+      },
+      "b": {
+        "junction": "j10"
+      },
+      "pts": []
+    },
+    {
+      "id": "w13",
+      "a": {
+        "junction": "j10"
+      },
+      "b": {
+        "part": "c3",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w15",
+      "a": {
+        "junction": "j10"
+      },
+      "b": {
+        "junction": "j14"
+      },
+      "pts": []
+    },
+    {
+      "id": "w16",
+      "a": {
+        "junction": "j14"
+      },
+      "b": {
+        "part": "c7",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w17",
+      "a": {
+        "junction": "j14"
+      },
+      "b": {
+        "part": "c4",
+        "pin": 1
+      },
+      "pts": []
+    },
+    {
+      "id": "w18",
+      "a": {
+        "part": "c3",
+        "pin": 1
+      },
+      "b": {
+        "part": "c5",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w19",
+      "a": {
+        "part": "c4",
+        "pin": 0
+      },
+      "b": {
+        "part": "c6",
+        "pin": 0
+      },
+      "pts": []
+    }
+  ],
+  "settings": {
+    "level": 3,
+    "pattern": "power",
+    "tempo": 116
+  }
+}

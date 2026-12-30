@@ -1,0 +1,137 @@
+{
+  "format": "pedal-simulator",
+  "version": 1,
+  "name": "Voltage divider",
+  "about": "Two equal resistors halve the voltage.\nTry a larger R2 for more output. Then set the input to “Guitar pickup” and lower both resistors to 10 kΩ: the treble fades because they load the pickup.",
+  "components": [
+    {
+      "id": "c1",
+      "type": "IN",
+      "ref": "IN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "source": "auto",
+        "r": 6500,
+        "l": 2.5,
+        "c": 5e-10,
+        "pots": 250000
+      }
+    },
+    {
+      "id": "c2",
+      "type": "R",
+      "ref": "R1",
+      "x": 100,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "r": 470000
+      }
+    },
+    {
+      "id": "c3",
+      "type": "R",
+      "ref": "R2",
+      "x": 180,
+      "y": 60,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "r": 470000
+      }
+    },
+    {
+      "id": "c4",
+      "type": "GND",
+      "ref": "GND",
+      "x": 180,
+      "y": 100,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c5",
+      "type": "OUT",
+      "ref": "OUT",
+      "x": 270,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "load": 1000000
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "id": "j8",
+      "x": 180,
+      "y": 0
+    }
+  ],
+  "wires": [
+    {
+      "id": "w6",
+      "a": {
+        "part": "c1",
+        "pin": 0
+      },
+      "b": {
+        "part": "c2",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w9",
+      "a": {
+        "part": "c2",
+        "pin": 1
+      },
+      "b": {
+        "junction": "j8"
+      },
+      "pts": []
+    },
+    {
+      "id": "w10",
+      "a": {
+        "junction": "j8"
+      },
+      "b": {
+        "part": "c5",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w11",
+      "a": {
+        "junction": "j8"
+      },
+      "b": {
+        "part": "c3",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w12",
+      "a": {
+        "part": "c3",
+        "pin": 1
+      },
+      "b": {
+        "part": "c4",
+        "pin": 0
+      },
+      "pts": []
+    }
+  ],
+  "settings": {}
+}

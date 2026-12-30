@@ -1,0 +1,204 @@
+{
+  "format": "pedal-simulator",
+  "version": 1,
+  "name": "Guitar tone and volume",
+  "about": "The passive controls found inside an electric guitar. Tone sends treble to ground through C1, and Volume divides the signal.\nTurn Tone down to about 10%, then compare C1 at 10 nF and 47 nF.",
+  "components": [
+    {
+      "id": "c1",
+      "type": "IN",
+      "ref": "IN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "source": "auto",
+        "r": 6500,
+        "l": 2.5,
+        "c": 5e-10,
+        "pots": 250000
+      }
+    },
+    {
+      "id": "c2",
+      "type": "POT",
+      "ref": "Tone",
+      "x": 110,
+      "y": 60,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "r": 250000,
+        "pos": 0.35,
+        "taper": "audio"
+      }
+    },
+    {
+      "id": "c3",
+      "type": "C",
+      "ref": "C1",
+      "x": 110,
+      "y": 140,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "c": 2.2e-8
+      }
+    },
+    {
+      "id": "c4",
+      "type": "GND",
+      "ref": "GND",
+      "x": 110,
+      "y": 180,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c5",
+      "type": "POT",
+      "ref": "Volume",
+      "x": 220,
+      "y": 60,
+      "rot": 1,
+      "flip": true,
+      "params": {
+        "r": 250000,
+        "pos": 0.9,
+        "taper": "audio"
+      }
+    },
+    {
+      "id": "c6",
+      "type": "GND",
+      "ref": "GND",
+      "x": 220,
+      "y": 180,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c7",
+      "type": "OUT",
+      "ref": "OUT",
+      "x": 320,
+      "y": 60,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "load": 1000000
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "id": "j9",
+      "x": 110,
+      "y": 0
+    }
+  ],
+  "wires": [
+    {
+      "id": "w10",
+      "a": {
+        "part": "c1",
+        "pin": 0
+      },
+      "b": {
+        "junction": "j9"
+      },
+      "pts": []
+    },
+    {
+      "id": "w11",
+      "a": {
+        "junction": "j9"
+      },
+      "b": {
+        "part": "c5",
+        "pin": 2
+      },
+      "pts": [
+        {
+          "x": 220,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "a": {
+        "junction": "j9"
+      },
+      "b": {
+        "part": "c2",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w13",
+      "a": {
+        "part": "c2",
+        "pin": 1
+      },
+      "b": {
+        "part": "c2",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w14",
+      "a": {
+        "part": "c2",
+        "pin": 2
+      },
+      "b": {
+        "part": "c3",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w15",
+      "a": {
+        "part": "c3",
+        "pin": 1
+      },
+      "b": {
+        "part": "c4",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w16",
+      "a": {
+        "part": "c5",
+        "pin": 0
+      },
+      "b": {
+        "part": "c6",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w17",
+      "a": {
+        "part": "c5",
+        "pin": 1
+      },
+      "b": {
+        "part": "c7",
+        "pin": 0
+      },
+      "pts": []
+    }
+  ],
+  "settings": {}
+}

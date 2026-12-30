@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Running tests</title>
+<style>body{background:#15171a;color:#cfd3d8;font:13px/1.6 ui-monospace,Consolas,monospace;margin:24px}#out div{white-space:pre-wrap}.pass{color:#8fc79a}.fail{color:#ff8a7a}</style>
+<div id="out"></div>
+<script type="module">
+import { run } from './harness.js';
+// ?suite=engine runs one suite; ?part=1/3 runs every third test. Both allow parallel runs.
+const SUITES = ['engine', 'audio', 'editor'], pick = new URLSearchParams(location.search).get('suite');
+for (const s of SUITES) if (!pick || pick === s) await import(`./${s}.test.js`);
+run(document.getElementById('out'));
+</script>
+</html>

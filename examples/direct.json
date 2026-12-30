@@ -1,0 +1,52 @@
+{
+  "format": "pedal-simulator",
+  "version": 1,
+  "name": "Direct connection",
+  "about": "A plain wire from input to output. The processed sound equals the bypassed one. Drop any part onto the wire to insert it.",
+  "components": [
+    {
+      "id": "c1",
+      "type": "IN",
+      "ref": "IN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "source": "auto",
+        "r": 6500,
+        "l": 2.5,
+        "c": 5e-10,
+        "pots": 250000
+      }
+    },
+    {
+      "id": "c2",
+      "type": "OUT",
+      "ref": "OUT",
+      "x": 220,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "load": 1000000
+      }
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w3",
+      "a": {
+        "part": "c1",
+        "pin": 0
+      },
+      "b": {
+        "part": "c2",
+        "pin": 0
+      },
+      "pts": []
+    }
+  ],
+  "settings": {}
+}

@@ -1,0 +1,758 @@
+{
+  "format": "pedal-simulator",
+  "version": 1,
+  "name": "Adjustable distortion",
+  "about": "The op-amp amplifies the guitar and the diode pair clips it.\nTry these while it plays: turn Gain; swap D1 and D2 for red LEDs, or change only one; change C4 (the treble filter after the diodes) to 47 nF; change C2 to 1 µF for more bass in the distortion.",
+  "components": [
+    {
+      "id": "c1",
+      "type": "VDC",
+      "ref": "V1",
+      "x": -60,
+      "y": -160,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "v": 9,
+        "rs": 0
+      }
+    },
+    {
+      "id": "c2",
+      "type": "GND",
+      "ref": "GND",
+      "x": -60,
+      "y": -120,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c3",
+      "type": "IN",
+      "ref": "IN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "source": "auto",
+        "r": 6500,
+        "l": 2.5,
+        "c": 5e-10,
+        "pots": 250000
+      }
+    },
+    {
+      "id": "c4",
+      "type": "C",
+      "ref": "C1",
+      "x": 70,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "c": 4.7e-8
+      }
+    },
+    {
+      "id": "c5",
+      "type": "R",
+      "ref": "R1",
+      "x": 130,
+      "y": -160,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "r": 2200000
+      }
+    },
+    {
+      "id": "c6",
+      "type": "R",
+      "ref": "R2",
+      "x": 130,
+      "y": 50,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "r": 2200000
+      }
+    },
+    {
+      "id": "c7",
+      "type": "GND",
+      "ref": "GND",
+      "x": 130,
+      "y": 90,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c8",
+      "type": "R",
+      "ref": "R3",
+      "x": 80,
+      "y": -90,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "r": 2200
+      }
+    },
+    {
+      "id": "c9",
+      "type": "C",
+      "ref": "C2",
+      "x": 10,
+      "y": -90,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "c": 1e-7
+      }
+    },
+    {
+      "id": "c10",
+      "type": "GND",
+      "ref": "GND",
+      "x": -40,
+      "y": -80,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c11",
+      "type": "OPAMP",
+      "ref": "U1",
+      "x": 270,
+      "y": -20,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "gain": 200000,
+        "gbw": 3000000,
+        "rin": 1000000000,
+        "rout": 100,
+        "headroom": 1.5
+      }
+    },
+    {
+      "id": "c12",
+      "type": "GND",
+      "ref": "GND",
+      "x": 270,
+      "y": 40,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c13",
+      "type": "POT",
+      "ref": "Gain",
+      "x": 220,
+      "y": -130,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "r": 500000,
+        "pos": 0.45,
+        "taper": "audio"
+      }
+    },
+    {
+      "id": "c14",
+      "type": "C",
+      "ref": "C3",
+      "x": 400,
+      "y": -20,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "c": 0.000001
+      }
+    },
+    {
+      "id": "c15",
+      "type": "R",
+      "ref": "R4",
+      "x": 480,
+      "y": -20,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "r": 2200
+      }
+    },
+    {
+      "id": "c16",
+      "type": "D",
+      "ref": "D1",
+      "x": 550,
+      "y": 40,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "model": "1N4148",
+        "is": 2.52e-9,
+        "n": 1.752,
+        "rs": 0.568
+      }
+    },
+    {
+      "id": "c17",
+      "type": "D",
+      "ref": "D2",
+      "x": 620,
+      "y": 40,
+      "rot": 3,
+      "flip": false,
+      "params": {
+        "model": "1N4148",
+        "is": 2.52e-9,
+        "n": 1.752,
+        "rs": 0.568
+      }
+    },
+    {
+      "id": "c18",
+      "type": "C",
+      "ref": "C4",
+      "x": 690,
+      "y": 40,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "c": 1e-8
+      }
+    },
+    {
+      "id": "c19",
+      "type": "POT",
+      "ref": "Volume",
+      "x": 840,
+      "y": 40,
+      "rot": 1,
+      "flip": true,
+      "params": {
+        "r": 100000,
+        "pos": 0.6,
+        "taper": "audio"
+      }
+    },
+    {
+      "id": "c20",
+      "type": "GND",
+      "ref": "GND",
+      "x": 550,
+      "y": 80,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c21",
+      "type": "GND",
+      "ref": "GND",
+      "x": 620,
+      "y": 80,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c22",
+      "type": "GND",
+      "ref": "GND",
+      "x": 690,
+      "y": 80,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c23",
+      "type": "GND",
+      "ref": "GND",
+      "x": 840,
+      "y": 80,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c24",
+      "type": "OUT",
+      "ref": "OUT",
+      "x": 940,
+      "y": 40,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "load": 1000000
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "id": "j27",
+      "x": 130,
+      "y": 0
+    },
+    {
+      "id": "j31",
+      "x": 130,
+      "y": 0
+    },
+    {
+      "id": "j38",
+      "x": 130,
+      "y": -210
+    },
+    {
+      "id": "j43",
+      "x": 190,
+      "y": -90
+    },
+    {
+      "id": "j51",
+      "x": 340,
+      "y": -20
+    },
+    {
+      "id": "j58",
+      "x": 550,
+      "y": -20
+    },
+    {
+      "id": "j62",
+      "x": 620,
+      "y": -20
+    },
+    {
+      "id": "j66",
+      "x": 690,
+      "y": -20
+    }
+  ],
+  "wires": [
+    {
+      "id": "w25",
+      "a": {
+        "part": "c3",
+        "pin": 0
+      },
+      "b": {
+        "part": "c4",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w29",
+      "a": {
+        "junction": "j27"
+      },
+      "b": {
+        "part": "c11",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w30",
+      "a": {
+        "junction": "j27"
+      },
+      "b": {
+        "part": "c5",
+        "pin": 1
+      },
+      "pts": []
+    },
+    {
+      "id": "w32",
+      "a": {
+        "part": "c4",
+        "pin": 1
+      },
+      "b": {
+        "junction": "j31"
+      },
+      "pts": []
+    },
+    {
+      "id": "w33",
+      "a": {
+        "junction": "j31"
+      },
+      "b": {
+        "junction": "j27"
+      },
+      "pts": []
+    },
+    {
+      "id": "w34",
+      "a": {
+        "junction": "j31"
+      },
+      "b": {
+        "part": "c6",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w35",
+      "a": {
+        "part": "c6",
+        "pin": 1
+      },
+      "b": {
+        "part": "c7",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w36",
+      "a": {
+        "part": "c1",
+        "pin": 1
+      },
+      "b": {
+        "part": "c2",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w39",
+      "a": {
+        "part": "c1",
+        "pin": 0
+      },
+      "b": {
+        "junction": "j38"
+      },
+      "pts": [
+        {
+          "x": -60,
+          "y": -210
+        }
+      ]
+    },
+    {
+      "id": "w40",
+      "a": {
+        "junction": "j38"
+      },
+      "b": {
+        "part": "c11",
+        "pin": 3
+      },
+      "pts": [
+        {
+          "x": 270,
+          "y": -210
+        }
+      ]
+    },
+    {
+      "id": "w41",
+      "a": {
+        "part": "c5",
+        "pin": 0
+      },
+      "b": {
+        "junction": "j38"
+      },
+      "pts": []
+    },
+    {
+      "id": "w44",
+      "a": {
+        "part": "c11",
+        "pin": 1
+      },
+      "b": {
+        "junction": "j43"
+      },
+      "pts": [
+        {
+          "x": 190,
+          "y": -40
+        }
+      ]
+    },
+    {
+      "id": "w45",
+      "a": {
+        "junction": "j43"
+      },
+      "b": {
+        "part": "c13",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w46",
+      "a": {
+        "junction": "j43"
+      },
+      "b": {
+        "part": "c8",
+        "pin": 1
+      },
+      "pts": []
+    },
+    {
+      "id": "w47",
+      "a": {
+        "part": "c8",
+        "pin": 0
+      },
+      "b": {
+        "part": "c9",
+        "pin": 1
+      },
+      "pts": []
+    },
+    {
+      "id": "w48",
+      "a": {
+        "part": "c9",
+        "pin": 0
+      },
+      "b": {
+        "part": "c10",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w49",
+      "a": {
+        "part": "c11",
+        "pin": 4
+      },
+      "b": {
+        "part": "c12",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w52",
+      "a": {
+        "part": "c11",
+        "pin": 2
+      },
+      "b": {
+        "junction": "j51"
+      },
+      "pts": []
+    },
+    {
+      "id": "w53",
+      "a": {
+        "junction": "j51"
+      },
+      "b": {
+        "part": "c14",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w54",
+      "a": {
+        "part": "c13",
+        "pin": 2
+      },
+      "b": {
+        "junction": "j51"
+      },
+      "pts": [
+        {
+          "x": 340,
+          "y": -130
+        }
+      ]
+    },
+    {
+      "id": "w55",
+      "a": {
+        "part": "c13",
+        "pin": 1
+      },
+      "b": {
+        "part": "c13",
+        "pin": 2
+      },
+      "pts": [
+        {
+          "x": 250,
+          "y": -160
+        }
+      ]
+    },
+    {
+      "id": "w56",
+      "a": {
+        "part": "c14",
+        "pin": 1
+      },
+      "b": {
+        "part": "c15",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w59",
+      "a": {
+        "part": "c15",
+        "pin": 1
+      },
+      "b": {
+        "junction": "j58"
+      },
+      "pts": []
+    },
+    {
+      "id": "w61",
+      "a": {
+        "junction": "j58"
+      },
+      "b": {
+        "part": "c16",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w63",
+      "a": {
+        "junction": "j58"
+      },
+      "b": {
+        "junction": "j62"
+      },
+      "pts": []
+    },
+    {
+      "id": "w65",
+      "a": {
+        "junction": "j62"
+      },
+      "b": {
+        "part": "c17",
+        "pin": 1
+      },
+      "pts": []
+    },
+    {
+      "id": "w67",
+      "a": {
+        "junction": "j62"
+      },
+      "b": {
+        "junction": "j66"
+      },
+      "pts": []
+    },
+    {
+      "id": "w68",
+      "a": {
+        "junction": "j66"
+      },
+      "b": {
+        "part": "c19",
+        "pin": 2
+      },
+      "pts": [
+        {
+          "x": 840,
+          "y": -20
+        }
+      ]
+    },
+    {
+      "id": "w69",
+      "a": {
+        "junction": "j66"
+      },
+      "b": {
+        "part": "c18",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w70",
+      "a": {
+        "part": "c16",
+        "pin": 1
+      },
+      "b": {
+        "part": "c20",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w71",
+      "a": {
+        "part": "c17",
+        "pin": 0
+      },
+      "b": {
+        "part": "c21",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w72",
+      "a": {
+        "part": "c18",
+        "pin": 1
+      },
+      "b": {
+        "part": "c22",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w73",
+      "a": {
+        "part": "c19",
+        "pin": 0
+      },
+      "b": {
+        "part": "c23",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w74",
+      "a": {
+        "part": "c19",
+        "pin": 1
+      },
+      "b": {
+        "part": "c24",
+        "pin": 0
+      },
+      "pts": []
+    }
+  ],
+  "settings": {}
+}

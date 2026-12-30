@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Benchmark running</title>
+<style>body{background:#15171a;color:#cfd3d8;font:13px/1.6 ui-monospace,Consolas,monospace;margin:24px;white-space:pre}</style>
+<body><script type="module">
+import { CIRCUITS } from './circuits.js';
+import { parseNetlist } from '../simulation/text-netlist.js';
+import { compile } from '../simulation/compile.js';
+import { toNetlist } from '../js/state/document.js';
+import { fromFile } from '../js/state/format.js';
+import { Solver } from '../simulation/solver.js';
+const say = (t) => document.body.append(t + '\n');
+say('Share of one real-time core at 48 kHz with 4x oversampling. Lower is better, target 25%.\n');
+const list = Object.entries(CIRCUITS).map(([n, t]) => [n, parseNetlist(t)]);
+const load = async (f) => (await fetch(`../examples/${f}`)).json();
+for (const e of await load('index.json')) list.push([`example: ${e.name}`, toNetlist(fromFile(await load(e.file)))]);
+for (const [name, net] of list) {
+  let t0 = performance.now();
+  for (let i = 0; i < 20; i++) compile(net);
+  const comp = (performance.now() - t0) / 20, { program } = compile(net), s = new Solver(program, 192000);
+  const n = 512, x = new Float64Array(n), y = new Float64Array(n); let p = 0;
+  const go = (sec) => { for (let b = 0; b < sec * 192000 / n; b++) { for (let i = 0; i < n; i++, p++) x[i] = 0.4 * Math.sin(p * 0.0036) + 0.2 * Math.sin(p * 0.0119); s.process(x, y, n); } };
+  go(1); t0 = performance.now(); go(4); const load = (performance.now() - t0) / 40;
+  t0 = performance.now(); for (let i = 0; i < 500; i++) s.setValues(program.values); const ref = (performance.now() - t0) / 500 * 1000;
+  say(`${name.padEnd(34)} ${load.toFixed(1).padStart(5)}%   ${s.red.ns} states, ${s.red.nj} junctions, compile ${comp.toFixed(2)} ms, value change ${ref.toFixed(0)} us`);
+  await new Promise((r) => setTimeout(r));
+}
+document.title = 'Benchmark done';
+</script></body></html>

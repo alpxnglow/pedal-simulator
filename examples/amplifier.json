@@ -1,0 +1,480 @@
+{
+  "format": "pedal-simulator",
+  "version": 1,
+  "name": "Non-inverting amplifier",
+  "about": "A clean gain stage. Gain = 1 + feedback resistor / gain resistor, here 1 + 100k / 10k = 11.\nThe two 2.2 MΩ resistors hold the input at half the supply, so the signal can swing both ways. Raise the feedback resistor to 1 MΩ and the output hits the supply limits.",
+  "components": [
+    {
+      "id": "c1",
+      "type": "VDC",
+      "ref": "V1",
+      "x": -60,
+      "y": -160,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "v": 9,
+        "rs": 0
+      }
+    },
+    {
+      "id": "c2",
+      "type": "GND",
+      "ref": "GND",
+      "x": -60,
+      "y": -120,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c3",
+      "type": "IN",
+      "ref": "IN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "source": "auto",
+        "r": 6500,
+        "l": 2.5,
+        "c": 5e-10,
+        "pots": 250000
+      }
+    },
+    {
+      "id": "c4",
+      "type": "C",
+      "ref": "C1",
+      "x": 70,
+      "y": 0,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "c": 4.7e-8
+      }
+    },
+    {
+      "id": "c5",
+      "type": "R",
+      "ref": "R1",
+      "x": 130,
+      "y": -160,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "r": 2200000
+      }
+    },
+    {
+      "id": "c6",
+      "type": "R",
+      "ref": "R2",
+      "x": 130,
+      "y": 50,
+      "rot": 1,
+      "flip": false,
+      "params": {
+        "r": 2200000
+      }
+    },
+    {
+      "id": "c7",
+      "type": "GND",
+      "ref": "GND",
+      "x": 130,
+      "y": 90,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c8",
+      "type": "R",
+      "ref": "R3",
+      "x": 80,
+      "y": -90,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "r": 10000
+      }
+    },
+    {
+      "id": "c9",
+      "type": "C",
+      "ref": "C2",
+      "x": 10,
+      "y": -90,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "c": 0.000001
+      }
+    },
+    {
+      "id": "c10",
+      "type": "GND",
+      "ref": "GND",
+      "x": -40,
+      "y": -80,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c11",
+      "type": "OPAMP",
+      "ref": "U1",
+      "x": 270,
+      "y": -20,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "gain": 200000,
+        "gbw": 3000000,
+        "rin": 1000000000,
+        "rout": 100,
+        "headroom": 1.5
+      }
+    },
+    {
+      "id": "c12",
+      "type": "GND",
+      "ref": "GND",
+      "x": 270,
+      "y": 40,
+      "rot": 0,
+      "flip": false,
+      "params": {}
+    },
+    {
+      "id": "c13",
+      "type": "R",
+      "ref": "R4",
+      "x": 220,
+      "y": -130,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "r": 100000
+      }
+    },
+    {
+      "id": "c14",
+      "type": "C",
+      "ref": "C3",
+      "x": 400,
+      "y": -20,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "c": 0.000001
+      }
+    },
+    {
+      "id": "c15",
+      "type": "OUT",
+      "ref": "OUT",
+      "x": 500,
+      "y": -20,
+      "rot": 0,
+      "flip": false,
+      "params": {
+        "load": 1000000
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "id": "j18",
+      "x": 130,
+      "y": 0
+    },
+    {
+      "id": "j22",
+      "x": 130,
+      "y": 0
+    },
+    {
+      "id": "j29",
+      "x": 130,
+      "y": -210
+    },
+    {
+      "id": "j34",
+      "x": 190,
+      "y": -90
+    },
+    {
+      "id": "j42",
+      "x": 340,
+      "y": -20
+    }
+  ],
+  "wires": [
+    {
+      "id": "w16",
+      "a": {
+        "part": "c3",
+        "pin": 0
+      },
+      "b": {
+        "part": "c4",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w20",
+      "a": {
+        "junction": "j18"
+      },
+      "b": {
+        "part": "c11",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w21",
+      "a": {
+        "junction": "j18"
+      },
+      "b": {
+        "part": "c5",
+        "pin": 1
+      },
+      "pts": []
+    },
+    {
+      "id": "w23",
+      "a": {
+        "part": "c4",
+        "pin": 1
+      },
+      "b": {
+        "junction": "j22"
+      },
+      "pts": []
+    },
+    {
+      "id": "w24",
+      "a": {
+        "junction": "j22"
+      },
+      "b": {
+        "junction": "j18"
+      },
+      "pts": []
+    },
+    {
+      "id": "w25",
+      "a": {
+        "junction": "j22"
+      },
+      "b": {
+        "part": "c6",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w26",
+      "a": {
+        "part": "c6",
+        "pin": 1
+      },
+      "b": {
+        "part": "c7",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w27",
+      "a": {
+        "part": "c1",
+        "pin": 1
+      },
+      "b": {
+        "part": "c2",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w30",
+      "a": {
+        "part": "c1",
+        "pin": 0
+      },
+      "b": {
+        "junction": "j29"
+      },
+      "pts": [
+        {
+          "x": -60,
+          "y": -210
+        }
+      ]
+    },
+    {
+      "id": "w31",
+      "a": {
+        "junction": "j29"
+      },
+      "b": {
+        "part": "c11",
+        "pin": 3
+      },
+      "pts": [
+        {
+          "x": 270,
+          "y": -210
+        }
+      ]
+    },
+    {
+      "id": "w32",
+      "a": {
+        "part": "c5",
+        "pin": 0
+      },
+      "b": {
+        "junction": "j29"
+      },
+      "pts": []
+    },
+    {
+      "id": "w35",
+      "a": {
+        "part": "c11",
+        "pin": 1
+      },
+      "b": {
+        "junction": "j34"
+      },
+      "pts": [
+        {
+          "x": 190,
+          "y": -40
+        }
+      ]
+    },
+    {
+      "id": "w36",
+      "a": {
+        "junction": "j34"
+      },
+      "b": {
+        "part": "c13",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w37",
+      "a": {
+        "junction": "j34"
+      },
+      "b": {
+        "part": "c8",
+        "pin": 1
+      },
+      "pts": []
+    },
+    {
+      "id": "w38",
+      "a": {
+        "part": "c8",
+        "pin": 0
+      },
+      "b": {
+        "part": "c9",
+        "pin": 1
+      },
+      "pts": []
+    },
+    {
+      "id": "w39",
+      "a": {
+        "part": "c9",
+        "pin": 0
+      },
+      "b": {
+        "part": "c10",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w40",
+      "a": {
+        "part": "c11",
+        "pin": 4
+      },
+      "b": {
+        "part": "c12",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w43",
+      "a": {
+        "part": "c11",
+        "pin": 2
+      },
+      "b": {
+        "junction": "j42"
+      },
+      "pts": []
+    },
+    {
+      "id": "w44",
+      "a": {
+        "junction": "j42"
+      },
+      "b": {
+        "part": "c14",
+        "pin": 0
+      },
+      "pts": []
+    },
+    {
+      "id": "w45",
+      "a": {
+        "part": "c13",
+        "pin": 1
+      },
+      "b": {
+        "junction": "j42"
+      },
+      "pts": [
+        {
+          "x": 340,
+          "y": -130
+        }
+      ]
+    },
+    {
+      "id": "w46",
+      "a": {
+        "part": "c14",
+        "pin": 1
+      },
+      "b": {
+        "part": "c15",
+        "pin": 0
+      },
+      "pts": []
+    }
+  ],
+  "settings": {
+    "pattern": "arpeggio",
+    "tempo": 104,
+    "level": 0.5
+  }
+}
